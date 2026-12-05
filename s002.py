@@ -33,16 +33,18 @@ def mouse(event, x, y, flags, param):
     global running, start_time, last_time
     now = time.time()
     elapsed_ms = int((now - start_time) * 1000)
-    wait_time = int((now - last_time) * 1000)
+    wait_time = now - last_time
+    if wait_time < 0.100: wait_time = 0.100
     last_time = now
         
     if event == cv2.EVENT_LBUTTONDOWN: 
         # Readable
-        print(f"Time passed: {wait_time} (ms). Left click at: {x}, {y}") # format:.3f
+        # print(f"Time passed: {elapsed_ms} (ms). Left click at: {x}, {y}") # format:
+        # print(f"Time passed: {wait_time:.3f}. Left click at: {x}, {y}") # format:.3f
         
         # Macro to shell script
-        # print(f"sleep {wait_time:.3f}")
-        # print(f"~/scrcpy/adb -s 1C251FDEE0053W shell input tap {x} {y}")
+        print(f"sleep {wait_time:.3f}")
+        print(f"~/scrcpy/adb -s 1C251FDEE0053W shell input tap {x} {y}")
         
         # Pass tap to device, fix display ratio if necessary
         device.shell(f"input tap {x} {y}")
