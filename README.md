@@ -21,7 +21,7 @@
 - (WIP) Screen feature/buttons/items pattern matching (optionally with custom trained YOLO)
 
 ### Script execution (WIP)
-- [Phase 1] Dumb auto clicker script. Macro recorder and playback.
+- [Phase 1] Dumb auto clicker script generator. Macro recorder and playback.[s002.py]
 - [Phase 2] Decision loops with OCR and pattern matching.
     - Benchmark OCR models.
     - Annotating clicking with OCR regions or buttons or free space.
